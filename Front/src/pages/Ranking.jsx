@@ -22,7 +22,7 @@ const Ranking = () => {
   useEffect(() => {
     const fetchRanking = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/businesses');
+        const res = await axios.get('https://pint-dex-back.vercel.app/api/businesses');
         // Map to ensure BarCard works without modifications
         const mappedData = res.data.map(b => {
           return {

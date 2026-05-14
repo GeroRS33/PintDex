@@ -24,7 +24,7 @@ const Profile = () => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await axios.get('http://localhost:3000/api/reviews/me', {
+      const res = await axios.get('https://pint-dex-back.vercel.app/api/reviews/me', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setReviews(res.data);
@@ -50,7 +50,7 @@ const Profile = () => {
   const handleDeleteReview = async () => {
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:3000/api/reviews/${reviewToDelete._id}`, {
+      await axios.delete(`https://pint-dex-back.vercel.app/api/reviews/${reviewToDelete._id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setShowDeleteModal(false);

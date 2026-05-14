@@ -45,11 +45,11 @@ const ReviewModal = ({ business, isOpen, onClose, existingReview = null, onSucce
       };
 
       if (existingReview) {
-        await axios.put(`http://localhost:3000/api/reviews/${existingReview._id}`, reviewData, {
+        await axios.put(`https://pint-dex-back.vercel.app/api/reviews/${existingReview._id}`, reviewData, {
           headers: { Authorization: `Bearer ${token}` }
         });
       } else {
-        await axios.post('http://localhost:3000/api/reviews', reviewData, {
+        await axios.post('https://pint-dex-back.vercel.app/api/reviews', reviewData, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }

@@ -20,12 +20,12 @@ const Favorites = () => {
         if (!token) return;
 
         // Fetch favorites
-        const favsRes = await axios.get('http://localhost:3000/api/favorites', {
+        const favsRes = await axios.get('https://pint-dex-back.vercel.app/api/favorites', {
           headers: { Authorization: `Bearer ${token}` }
         });
         
         // Fetch user reviews to show smart rating
-        const reviewsRes = await axios.get('http://localhost:3000/api/reviews/me', {
+        const reviewsRes = await axios.get('https://pint-dex-back.vercel.app/api/reviews/me', {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -45,7 +45,7 @@ const Favorites = () => {
   const handleRemove = async (businessId) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:3000/api/favorites/${businessId}`, {
+      await axios.delete(`https://pint-dex-back.vercel.app/api/favorites/${businessId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setFavorites(favorites.filter(fav => fav.business._id !== businessId));

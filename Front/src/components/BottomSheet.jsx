@@ -47,7 +47,7 @@ const BottomSheet = ({ business, onClose }) => {
     const token = localStorage.getItem('token');
     if (!user || !token) return;
     try {
-      const res = await axios.get('http://localhost:3000/api/favorites', {
+      const res = await axios.get('https://pint-dex-back.vercel.app/api/favorites', {
         headers: { Authorization: `Bearer ${token}` }
       });
       const isFav = res.data.some(fav => fav.business._id === business._id);
@@ -61,7 +61,7 @@ const BottomSheet = ({ business, onClose }) => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await axios.get('http://localhost:3000/api/reviews/me', {
+      const res = await axios.get('https://pint-dex-back.vercel.app/api/reviews/me', {
         headers: { Authorization: `Bearer ${token}` }
       });
       const found = res.data.find(rev => rev.businessId?._id === business._id);
@@ -83,12 +83,12 @@ const BottomSheet = ({ business, onClose }) => {
 
     try {
       if (previousState) {
-        await axios.delete(`http://localhost:3000/api/favorites/${business._id}`, {
+        await axios.delete(`https://pint-dex-back.vercel.app/api/favorites/${business._id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         showToast('Eliminado de guardados');
       } else {
-        await axios.post(`http://localhost:3000/api/favorites/${business._id}`, {}, {
+        await axios.post(`https://pint-dex-back.vercel.app/api/favorites/${business._id}`, {}, {
           headers: { Authorization: `Bearer ${token}` }
         });
         showToast('Guardado en favoritos');

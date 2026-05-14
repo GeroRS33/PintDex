@@ -29,7 +29,7 @@ const Register = () => {
         cedula: role === 'owner' ? cedula : undefined
       };
       
-      const res = await axios.post('http://localhost:3000/api/auth/register', data);
+      const res = await axios.post('https://pint-dex-back.vercel.app/api/auth/register', data);
       login(res.data.token, res.data.user);
       
       if (role === 'owner') {

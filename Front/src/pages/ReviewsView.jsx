@@ -16,7 +16,7 @@ const ReviewsView = () => {
     
     const fetchData = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/api/reviews/business/${id}`);
+        const res = await axios.get(`https://pint-dex-back.vercel.app/api/reviews/business/${id}`);
         setBusiness(res.data.business);
         setReviews(res.data.reviews);
       } catch (err) {

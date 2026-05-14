@@ -16,7 +16,7 @@ const MyBusiness = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/reviews/business/6a04eb500010b02a78e6a42d');
+        const res = await axios.get('https://pint-dex-back.vercel.app/api/reviews/business/6a04eb500010b02a78e6a42d');
         setBusiness(res.data.business);
         setRealReviews(res.data.reviews);
       } catch (err) {
