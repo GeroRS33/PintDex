@@ -12,10 +12,10 @@
   width: 100%;
   z-index: 10;
   background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.8) 50%, transparent 100%);
-  padding: 48px 24px 32px 24px; /* More top padding for safe area */
+  padding: 26px 24px 20px 24px; /* Aún más arriba para optimizar espacio */
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px; /* Más compacto */
 }
 
 .map-header {
