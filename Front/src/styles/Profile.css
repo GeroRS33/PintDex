@@ -1,0 +1,191 @@
+.profile-container {
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  background-color: var(--bg-color-light);
+  border-bottom: 1px solid #333;
+}
+
+.profile-header h2 {
+  margin: 16px 0 8px 0;
+}
+
+.role-badge {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: var(--accent-color);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.profile-menu {
+  padding: 24px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-item.highlight {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.menu-item.logout {
+  color: var(--error-color);
+  border-bottom: none;
+  margin-top: 24px;
+}
+
+.profile-section {
+  padding: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.profile-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  padding-right: 4px;
+  scroll-behavior: smooth;
+  /* Fade effect at the bottom */
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.profile-reviews-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.profile-reviews-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.profile-review-card {
+  background-color: var(--bg-color-light);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-biz-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.biz-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.review-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.review-text {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  align-self: flex-end;
+}
+
+.edit-review-btn {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.action-divider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.delete-review-btn {
+  background: none;
+  color: #CA3D3D;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+}
+
+/* Modal confirm delete buttons */
+.btn-confirm-delete {
+  background-color: #CA3D3D;
+  color: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  width: 100%;
+}
+
+.btn-cancel-delete {
+  background-color: #333;
+  color: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  width: 100%;
+}
+
+.empty-text {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
+}

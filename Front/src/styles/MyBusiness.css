@@ -1,0 +1,276 @@
+.dashboard-container {
+  padding: 0 16px;
+  padding-top: 24px;
+  padding-bottom: 100px;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+  padding-left: 8px; /* To align with the 16px container padding + 8px = 24px for title */
+}
+
+.header-title-container {
+  display: flex;
+  align-items: center;
+  margin-top: 21px;
+  gap: 12px;
+}
+
+.header-icon-custom {
+  width: 28px;
+  height: 28px;
+  background-color: var(--accent-color);
+  mask: url('/assets/logos/icono_negocio.svg') no-repeat center;
+  -webkit-mask: url('/assets/logos/icono_negocio.svg') no-repeat center;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+}
+
+.dashboard-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.business-summary-card {
+  background-color: var(--bg-color-light);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.business-summary-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.business-info {
+  flex: 1;
+}
+
+.business-info h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.business-info p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--accent-color);
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: var(--bg-color-light);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card .label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stat-card .value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.chart-container {
+  background-color: var(--bg-color-light);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chart-header h3 {
+  font-size: 16px;
+}
+
+.simulated-chart {
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.chart-bar {
+  flex: 1;
+  background-color: rgba(255, 204, 77, 0.2);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.chart-bar.active {
+  background-color: var(--accent-color);
+}
+
+.reviews-section h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.mini-review {
+  background-color: var(--bg-color-light);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.review-user {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.review-date {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.review-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.btn-outline {
+  width: 100%;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.danger-zone {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-logout {
+  width: 100%;
+  background-color: #1e1e1e;
+  color: var(--text-color);
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #333;
+}
+
+.btn-delete {
+  width: 100%;
+  background-color: transparent;
+  color: var(--error-color);
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.modal-content {
+  background-color: var(--bg-color-light);
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.modal-content h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--text-color);
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-confirm {
+  background-color: var(--error-color);
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-cancel {
+  background-color: #333;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}

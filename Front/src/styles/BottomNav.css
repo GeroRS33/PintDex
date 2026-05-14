@@ -1,0 +1,48 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-color-light);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 24px 0;
+  border-top: 1px solid #333;
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.nav-item.active {
+  color: var(--accent-color);
+}
+
+.nav-icon-custom {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+.nav-icon-custom.business {
+  mask-image: url('/assets/logos/icono_negocio.svg');
+  -webkit-mask-image: url('/assets/logos/icono_negocio.svg');
+}
+
+.nav-item:hover {
+  color: var(--text-color);
+}

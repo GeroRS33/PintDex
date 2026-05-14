@@ -1,0 +1,38 @@
+.loader-container {
+  background-color: #0D0F0F;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+.logo-path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawLogo 1.5s ease-out forwards;
+}
+
+@keyframes drawLogo {
+  0% {
+    stroke-dashoffset: 2000;
+    fill: rgba(255, 204, 77, 0);
+  }
+  80% {
+    stroke-dashoffset: 0;
+    fill: rgba(255, 204, 77, 0);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill: rgba(255, 204, 77, 1);
+    stroke-width: 0;
+  }
+}
+
+.loader-svg {
+  transform-origin: center;
+}

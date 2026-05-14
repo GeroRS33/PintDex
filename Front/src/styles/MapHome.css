@@ -1,0 +1,279 @@
+.map-container {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+.map-header-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.8) 50%, transparent 100%);
+  padding: 48px 24px 32px 24px; /* More top padding for safe area */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+}
+
+.header-logo .isotipo {
+  height: 28px;
+  object-fit: contain;
+}
+
+.header-logo .text-logo {
+  height: 18px;
+  object-fit: contain;
+  margin-top: 4px;
+}
+
+.header-icon-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.header-icon-btn:active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-icon-custom {
+  width: 22px;
+  height: 22px;
+  background-color: #fff;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+.header-icon-custom.location {
+  mask-image: url('/assets/logos/icono_volverYo.svg');
+  -webkit-mask-image: url('/assets/logos/icono_volverYo.svg');
+  background-color: #fff;
+}
+
+.chips-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.chips-container::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* User Location Pin */
+.user-location-pin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+}
+
+/* Custom Pin Styling */
+.custom-pin {
+  background-color: rgba(26, 26, 26, 0.95);
+  border: 2.5px solid var(--accent-color);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.7);
+  transition: transform 0.2s ease;
+}
+
+.custom-pin:active {
+  transform: rotate(-45deg) scale(0.9);
+}
+
+.pin-content {
+  transform: rotate(45deg);
+  color: var(--accent-color);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+}
+
+.empty-map-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 32px;
+  border-radius: 24px;
+  text-align: center;
+  z-index: 1000;
+  width: 80%;
+  max-width: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-content p {
+  color: #fff;
+  font-weight: 600;
+  margin: 0;
+}
+
+.btn-clear-empty {
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 700;
+  color: #000;
+  margin-top: 8px;
+}
+
+/* Filter Modal */
+.filter-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 5000;
+}
+
+.filter-modal-content {
+  background-color: #121212;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 32px 32px 0 0;
+  padding: 24px 20px 40px;
+  animation: slideUpModal 0.3s ease-out;
+}
+
+@keyframes slideUpModal {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.filter-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.filter-modal-header h3 {
+  font-size: 20px;
+  margin: 0;
+  color: #fff;
+}
+
+.close-filter-btn {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.filter-section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-chip {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-chip.active {
+  background-color: rgba(255, 193, 7, 0.15);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-reset-filters {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+.btn-apply-filters {
+  flex: 2;
+  background-color: var(--accent-color);
+  color: #000;
+  border: none;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 700;
+}
